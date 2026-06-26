@@ -1,0 +1,22 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches:
+    - main
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: checkout code
+      uses: actions/checkout@v4
+    - name: set up docker
+      run: docker --version
+    - name: build docker image
+      run: docker build -t myapp .
+    - name: test docker
+      run: docker run myapp
+    - name: run the docker application
+      run: docker run myapp
+
+
